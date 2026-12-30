@@ -32,10 +32,10 @@ public:
 	void recreateColorBuffer();
 	void recreateGaussianBlur();
 	void clearPingPongBuffer(GLuint pingBuffer[], GLuint pingFBO[]);
-	void resetTA_SSR();
+	void resetTA_SSR(Camera* m_camera);
 
 	void updateSSAOUniforms();
-	void updateSSRUniforms();
+	void updateSSRUniforms(Camera* cameraRef);
 	void updateBloomUniforms();
 
 	SSAO_SETTINGS& getSSAO_Settings() { return m_ssaoSettings; }
@@ -94,7 +94,6 @@ private:
 	GLuint prevDepthTex = 0, prevNormalTex = 0;
 	GLuint prevDepthFBO = 0, prevNormalFBO = 0;
 	glm::mat4 prevView, prevProj;
-	bool firstFrame = true;
 	int ssrHistoryIndex = 0;
 	int frameIndex = 0;
 

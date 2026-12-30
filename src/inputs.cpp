@@ -66,6 +66,7 @@ void Inputs::inputScrollFOV(GLFWwindow* window, double xoffset, double yoffset, 
 
 		// Apply the new FOV to the camera
 		m_cam->setFOV(fov);
+		m_cam->firstFrameTA = true; // Signal a reset for the TA
 	}
 }
 

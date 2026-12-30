@@ -12,7 +12,7 @@
 	// HDRI
 	uniform samplerCube irradianceMap, prefilterMap;
 	uniform sampler2D brdfLUT;
-	uniform bool worldCoords = true, aoTone = false, useSSAO = false, useShadowMap = true;
+	uniform bool worldCoords = true, aoTone = false, useSSAO = true, useShadowMap = true;
 	// G-Buffer
 	uniform sampler2D gPosition, gNormal, gAlbedoSpec, gMetallicRoughness;
 	// SSAO

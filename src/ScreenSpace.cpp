@@ -152,7 +152,7 @@ void ScreenSpace::renderSSAO(Camera* m_camera, Mesh* m_meshRender, int samples) 
 }
 
 void ScreenSpace::renderSSR(Camera* m_camera, Mesh* m_meshRender) {
-	updateSSRUniforms();
+	updateSSRUniforms(m_camera);
 
 	glBindFramebuffer(GL_FRAMEBUFFER, ssrFBO);
 	glClear(GL_COLOR_BUFFER_BIT);
@@ -214,10 +214,10 @@ void ScreenSpace::renderSSR_TA(Camera* m_camera, Mesh* m_meshRender) {
 	glm::mat4 currView = m_camera->getViewMatrix();
 	glm::mat4 currProj = m_camera->getProjectionMatrix();
 
-	if (firstFrame) {
+	if (m_camera->firstFrameTA) {
 		prevView = currView;
 		prevProj = currProj;
-		firstFrame = false;
+		m_camera->firstFrameTA = false;
 	}
 
 	m_SSR_TA->setUniform("invProjection", glm::inverse(m_camera->getProjectionMatrix()));
@@ -305,9 +305,9 @@ void ScreenSpace::updateSSAOUniforms() {
 	m_ssaoSettings.dirty = false;
 }
 
-void ScreenSpace::updateSSRUniforms() {
+void ScreenSpace::updateSSRUniforms(Camera* cameraRef) {
 	if (!m_ssrSettings.useTA) {
-		resetTA_SSR();
+		resetTA_SSR(cameraRef);
 		return;
 	}
 
@@ -441,10 +441,10 @@ void ScreenSpace::recreateColorBuffer() {
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
-void ScreenSpace::resetTA_SSR() {
+void ScreenSpace::resetTA_SSR(Camera* cameraRef) {
 	ssrHistoryIndex = 0;
 	frameIndex = 0;
-	firstFrame = true;
+	cameraRef->firstFrameTA = true;
 
 	for (int i = 0; i < 2; i++) {
 		glBindFramebuffer(GL_FRAMEBUFFER, ssrHistoryFBO[i]);
@@ -460,14 +460,6 @@ void ScreenSpace::resetTA_SSR() {
 	glBindFramebuffer(GL_FRAMEBUFFER, prevNormalFBO);
 	glClearColor(0.0, 0.0, 0.0, 0.0);
 	glClear(GL_COLOR_BUFFER_BIT);
-
-	/*if ((ssrTemporalBuffer[0] != 0) && (ssrTemporalBuffer[1] != 0)) {
-		for (int i = 0; i < 2; i++) {
-			glBindFramebuffer(GL_FRAMEBUFFER, ssrHistoryFBO[i]);
-			glDeleteTextures(1, &ssrTemporalBuffer[i]);
-			ssrTemporalBuffer[i] = 0;
-		}
-	}*/
 
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }

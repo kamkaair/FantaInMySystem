@@ -51,6 +51,9 @@ public:
     float lastX = 800.0f / 2.0, lastY = 600.0 / 2.0;
     double xPos = 0.0f, yPos = 0.0f;
 
+    // Signal for the buffers to be cleared
+    bool firstFrameTA = true;
+
 private:
     //glm::mat4 m_projection;
     glm::mat4 m_projection, m_view, m_lookAt;
